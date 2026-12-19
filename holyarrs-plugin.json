@@ -1,0 +1,60 @@
+{
+  "id": "justwatch",
+  "name": "JustWatch",
+  "version": "1.0.0",
+  "author": "leosunmo",
+  "description": "Shows where a movie or show can be watched, using JustWatch.",
+  "long_description": "Adds a Where to watch section to movie and show pages in HolyArrs. It lists the services where the title can be streamed, rented or bought in your country, based on JustWatch, and links to the title's JustWatch page. Choose your country and which offer types to show in the plugin settings.",
+  "how_it_works": [
+    "Install the plugin and approve its permissions.",
+    "Open the plugin's settings and pick your two-letter country code, such as US, GB or SE.",
+    "Open a movie or show page in your library to see where it is available."
+  ],
+  "category": "Library",
+  "licence": "MIT",
+  "repo": "https://github.com/leosunmo/holyarrs-justwatch",
+  "support_email": "leo.sunmo@gmail.com",
+  "icon_file": "icon.svg",
+  "min_app_version": "1.3.0",
+  "access": {
+    "hosts": [
+      "apis.justwatch.com",
+      "www.justwatch.com"
+    ],
+    "folders": [],
+    "actions": [
+      "pages.title-section",
+      "library.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "country",
+      "label": "Country",
+      "type": "text",
+      "default": "US",
+      "help": "Two-letter country code for availability, such as US, GB or SE."
+    },
+    {
+      "key": "show_stream",
+      "label": "Show streaming",
+      "type": "toggle",
+      "default": true,
+      "help": "Show services included with a subscription, plus free and ad-supported options."
+    },
+    {
+      "key": "show_rent",
+      "label": "Show rent",
+      "type": "toggle",
+      "default": true,
+      "help": "Show services where the title can be rented."
+    },
+    {
+      "key": "show_buy",
+      "label": "Show buy",
+      "type": "toggle",
+      "default": true,
+      "help": "Show services where the title can be bought."
+    }
+  ]
+}

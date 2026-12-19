@@ -1,0 +1,35 @@
+[tools]
+go = "1.27.4"
+
+[tasks.fmt]
+description = "Format Go sources"
+run = "gofmt -w ."
+
+[tasks.fmt-check]
+description = "Check Go formatting"
+run = 'test -z "$(gofmt -l .)"'
+
+[tasks.vet]
+description = "Run go vet"
+run = "go vet ./..."
+
+[tasks.test]
+description = "Run tests"
+run = "go test ./..."
+
+[tasks.build]
+description = "Build for linux-amd64, linux-arm64 and linux-arm-v7"
+run = [
+  "mkdir -p build/amd64 build/arm64 build/armv7",
+  "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -mod=readonly -o build/amd64/plugin .",
+  "CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -mod=readonly -o build/arm64/plugin .",
+  "CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -mod=readonly -o build/armv7/plugin .",
+]
+
+[tasks.check]
+description = "Run formatting check, vet and tests"
+depends = ["fmt-check", "vet", "test"]
+
+[tasks.run]
+description = "Run the plugin locally with a temporary data folder"
+run = "mkdir -p /tmp/plugin-data && HOLYARRS_PLUGIN_DATA=/tmp/plugin-data go run ."
